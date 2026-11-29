@@ -140,7 +140,7 @@
     .card p { margin: 0; font-size: 16px; color: var(--muted); }
     .card .chips { margin-top: auto; padding-top: 16px; }
     .card .media.shot { padding: 0; }
-    .card .media.shot img { object-fit: cover; object-position: 30% center; }
+    .card .media.shot img { object-fit: cover; }
     /* misc */
     .h2-gap { margin-top: 40px; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
@@ -183,12 +183,9 @@
       .pub .chips { display: none; }
       .pub .links { margin-top: 4px; }
 
-      .projects { gap: 12px; }
-      .card { display: grid; grid-template-columns: 92px 1fr; }
-      .card .media { aspect-ratio: auto; height: 100%; min-height: 92px; padding: 6px; border-bottom: 0; border-right: 1px solid var(--rule); }
-      .card .media, .card .media.shot { padding: 0; }
-      .card .media img { object-fit: cover; }
-      .card .media img[src*="bus_route"] { object-position: 20% center; }
+      .projects { gap: 14px; }
+      .card .media { aspect-ratio: 2.2 / 1; padding: 8px; }
+      .card .media.shot { padding: 0; aspect-ratio: 1600 / 1025; }
       .card .body { padding: 12px 14px; }
       .card h3 { font-size: 1rem; margin-bottom: 4px; }
       .card p { font-size: 14.5px; line-height: 1.5; }
