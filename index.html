@@ -5,182 +5,345 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Myeongkwan Kim</title>
   <meta name="description" content="Myeongkwan Kim — undergraduate researcher in Data Science at Myongji University, working on LLM-based multi-agent systems.">
+  <meta property="og:title" content="Myeongkwan Kim">
+  <meta property="og:description" content="Undergraduate researcher at Myongji University working on LLM-based multi-agent systems.">
+  <meta property="og:image" content="https://thingphan.github.io/assets/hero_giw.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ffffff;
-      --text: #1f2328;
-      --muted: #5c6670;
+      --bg: #fbfbfa;
+      --surface: #ffffff;
+      --text: #1d2126;
+      --muted: #5f6872;
+      --faint: #8a939c;
       --accent: #1f3a68;
-      --link: #2b5a9c;
-      --rule: #e3e6ea;
+      --accent-soft: #e8eef8;
+      --link: #2a5698;
+      --rule: #e4e6e9;
+      --plate: #ffffff;
+      --shadow: 0 1px 2px rgba(20, 30, 50, .06), 0 4px 16px rgba(20, 30, 50, .05);
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #15181c;
-        --text: #e4e6e9;
-        --muted: #9aa3ad;
-        --accent: #9db8e3;
-        --link: #8fb3ea;
-        --rule: #2b3036;
+        --bg: #121418;
+        --surface: #1a1d22;
+        --text: #e5e7ea;
+        --muted: #a0a8b1;
+        --faint: #7b848e;
+        --accent: #a9c1ea;
+        --accent-soft: #1f2a3c;
+        --link: #93b6ee;
+        --rule: #2a2f36;
+        --plate: #f4f5f6;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
       }
     }
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
-      font-size: 18px;
-      line-height: 1.6;
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: var(--serif); font-size: 18px; line-height: 1.65;
     }
-    main { max-width: 760px; margin: 0 auto; padding: 64px 20px 80px; }
     a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    img { max-width: 100%; height: auto; display: block; }
 
-    header h1 { font-size: 2.1rem; font-weight: 600; margin: 0 0 4px; letter-spacing: 0.01em; }
-    header .role { color: var(--muted); margin: 0 0 20px; }
-    header p { margin: 0 0 14px; }
-    .links { margin-top: 18px; }
-    .links a + a::before { content: "·"; color: var(--muted); margin: 0 10px; display: inline-block; }
-
-    section { margin-top: 52px; }
-    h2 {
-      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--accent); margin: 0 0 18px; padding-bottom: 6px; border-bottom: 1px solid var(--rule);
+    /* nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: saturate(150%) blur(8px); -webkit-backdrop-filter: saturate(150%) blur(8px);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--sans); font-size: 14px;
     }
+    .nav-inner { max-width: 960px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-name { font-weight: 600; color: var(--text); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
 
-    .entry { margin-bottom: 22px; }
-    .entry-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .entry-head strong { font-weight: 600; }
-    .date { color: var(--muted); white-space: nowrap; }
+    main { max-width: 960px; margin: 0 auto; padding: 0 24px 96px; }
+
+    /* hero */
+    .hero { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; padding: 72px 0 40px; }
+    .hero h1 { font-size: 2.6rem; line-height: 1.15; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.01em; }
+    .hero .role { font-family: var(--sans); font-size: 15px; color: var(--muted); margin: 0 0 24px; }
+    .hero p { margin: 0 0 14px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; font-family: var(--sans); font-size: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+      border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--text);
+      transition: border-color .15s, background .15s;
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+    .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .btn svg.solid { fill: currentColor; stroke: none; }
+    .hero figure { margin: 0; }
+    .hero figure img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: var(--shadow); }
+    .hero figcaption { font-family: var(--sans); font-size: 12.5px; color: var(--faint); margin-top: 10px; line-height: 1.45; }
+
+    /* sections */
+    section { padding-top: 56px; scroll-margin-top: 56px; }
+    h2 {
+      font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); margin: 0 0 22px; display: flex; align-items: center; gap: 14px;
+    }
+    h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+    /* news */
+    .news { list-style: none; margin: 0; padding: 0; }
+    .news li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 6px 0; }
+    .news time { font-family: var(--sans); font-size: 14px; color: var(--faint); padding-top: 3px; }
+
+    /* research */
+    .entry-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+    .entry-head h3 { font-size: 1.15rem; font-weight: 600; margin: 0; }
+    .date { font-family: var(--sans); font-size: 14px; color: var(--faint); white-space: nowrap; }
     .sub { color: var(--muted); }
-    ul { margin: 8px 0 0; padding-left: 1.2em; }
-    li { margin-bottom: 4px; }
+    ul { margin: 10px 0 0; padding-left: 1.2em; }
+    li { margin-bottom: 5px; }
+    .plate { background: var(--plate); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; }
+    .figure-wide { margin: 26px 0 0; }
+    .figure-wide figcaption { font-family: var(--sans); font-size: 13px; color: var(--faint); margin-top: 10px; }
 
-    .pubs { display: grid; grid-template-columns: 1fr 220px; gap: 28px; align-items: start; }
-    .pub { margin-bottom: 20px; }
-    .pub .title { font-weight: 600; }
+    /* chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; font-family: var(--sans); }
+    .chip { font-size: 12px; font-weight: 500; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .chip.award { background: #fbf1d9; color: #7a5400; }
+    @media (prefers-color-scheme: dark) { .chip.award { background: #3a3020; color: #f0cd84; } }
+
+    /* publications */
+    .pub { display: grid; grid-template-columns: 112px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+    .pub:first-of-type { padding-top: 0; }
+    .pub:last-of-type { border-bottom: 0; }
+    .pub .thumb { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--plate); box-shadow: var(--shadow); align-self: start; }
+    .pub .thumb img { width: 100%; aspect-ratio: 500 / 706; object-fit: cover; object-position: top; transition: transform .2s; }
+    .pub .thumb:hover img { transform: scale(1.03); }
+    .pub .title { font-weight: 600; font-size: 1.05rem; line-height: 1.4; margin-bottom: 4px; }
+    .pub .authors { color: var(--muted); }
+    .pub .authors b { color: var(--text); font-weight: 600; }
     .pub .venue { font-style: italic; }
-    .pub .me { font-weight: 600; }
-    .pub .refs a { margin-right: 10px; }
-    figure { margin: 4px 0 0; }
-    figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
-    figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+    .pub .links { font-family: var(--sans); font-size: 14px; margin-top: 8px; display: flex; gap: 16px; flex-wrap: wrap; }
 
-    .project { margin-bottom: 20px; }
-    .project p { margin: 2px 0 0; }
+    /* projects */
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+    .card .media { background: var(--plate); aspect-ratio: 16 / 10; display: block; padding: 14px; border-bottom: 1px solid var(--rule); }
+    .card .media img { width: 100%; height: 100%; object-fit: contain; }
+    .card .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .card h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 6px; }
+    .card p { margin: 0; font-size: 16.5px; color: var(--muted); }
+    .card .chips { margin-top: auto; padding-top: 16px; }
 
-    table.skills { border-collapse: collapse; }
-    table.skills td { padding: 4px 0; vertical-align: top; }
-    table.skills td:first-child { color: var(--muted); padding-right: 24px; white-space: nowrap; }
+    /* misc */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 8px; }
+    .row .what b { font-weight: 600; }
+    .skills { border-collapse: collapse; width: 100%; }
+    .skills td { padding: 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    .skills tr:last-child td { border-bottom: 0; }
+    .skills td:first-child { font-family: var(--sans); font-size: 14px; color: var(--faint); padding-right: 24px; white-space: nowrap; width: 1%; padding-top: 9px; }
 
-    footer { margin-top: 64px; font-size: 0.85rem; color: var(--muted); }
+    footer { max-width: 960px; margin: 0 auto; padding: 28px 24px 48px; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 13px; color: var(--faint); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 760px) {
       body { font-size: 17px; }
-      main { padding: 40px 16px 60px; }
-      .pubs { grid-template-columns: 1fr; }
-      figure { max-width: 280px; }
+      .nav-links { display: none; }
+      main { padding: 0 16px 72px; }
+      .nav-inner, footer { padding-left: 16px; padding-right: 16px; }
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 44px; }
+      .hero h1 { font-size: 2.1rem; }
+      .hero figure { max-width: 320px; }
+      .news li { grid-template-columns: 80px 1fr; gap: 12px; }
+      .pub { grid-template-columns: 80px 1fr; gap: 16px; }
+      .projects, .two-col { grid-template-columns: 1fr; }
+      .two-col { gap: 0; }
+      .row { flex-direction: column; gap: 0; margin-bottom: 14px; }
     }
   </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Myeongkwan Kim</h1>
-    <p class="role">Undergraduate Researcher · Data Science, Myongji University</p>
-    <p>I'm an undergraduate in Data Science at Myongji University, working in the
-      <a href="https://ailab-mju.github.io/">AI and Data Analytics Lab</a> with Prof. Minsik Oh.</p>
-    <p>My current work is on LLM-based multi-agent systems for extracting cell type–marker relationships
-      from biomedical literature. More broadly I'm interested in agents, reliable knowledge extraction,
-      decision-making and optimization, and eventually physical AI and robotics.</p>
-    <div class="links">
-      <a href="mailto:kmg9883@mju.ac.kr">Email</a><a href="assets/Myeongkwan_Kim_CV.pdf">CV</a><a href="https://github.com/thingphan">GitHub</a>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-name" href="#">Myeongkwan Kim</a>
+    <div class="nav-links">
+      <a href="#news">News</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="assets/Myeongkwan_Kim_CV.pdf">CV</a>
     </div>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div>
+      <h1>Myeongkwan Kim</h1>
+      <p class="role">Undergraduate Researcher · Data Science, Myongji University</p>
+      <p>I'm an undergraduate in Data Science at Myongji University, working in the
+        <a href="https://ailab-mju.github.io/">AI and Data Analytics Lab</a> with Prof. Minsik Oh.</p>
+      <p>My current work is on LLM-based multi-agent systems for extracting cell type–marker relationships
+        from biomedical literature. More broadly I'm interested in agents, reliable knowledge extraction,
+        decision-making and optimization, and eventually physical AI and robotics.</p>
+      <div class="buttons">
+        <a class="btn" href="mailto:kmg9883@mju.ac.kr">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+        <a class="btn" href="assets/Myeongkwan_Kim_CV.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>CV</a>
+        <a class="btn" href="https://github.com/thingphan">
+          <svg class="solid" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        <a class="btn" href="https://ailab-mju.github.io/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Lab</a>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/hero_giw.jpg" alt="Myeongkwan Kim presenting the CMAgent poster at BIOINFO/GIW ISCB-Asia 2026" width="900" height="900">
+      <figcaption>Presenting CMAgent at BIOINFO/GIW ISCB-Asia 2026</figcaption>
+    </figure>
   </header>
 
-  <section>
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><time>Nov 2026</time><span>Presented a poster on CMAgent at <i>BIOINFO/GIW ISCB-Asia 2026</i>.</span></li>
+      <li><time>Jun 2026</time><span>Our CMAgent paper appeared at the <i>Korea Computer Congress (KCC) 2026</i> (co-first author).</span></li>
+      <li><time>2026</time><span>Seoul Eco Routing received the Encouragement Award at the 5th Creative Software Program Competition.</span></li>
+      <li><time>Jan 2026</time><span>Joined the <a href="https://ailab-mju.github.io/">AI and Data Analytics Lab</a> as an undergraduate researcher.</span></li>
+    </ul>
+  </section>
+
+  <section id="research">
     <h2>Research</h2>
-    <div class="entry">
-      <div class="entry-head">
-        <span><strong><a href="https://ailab-mju.github.io/">AI and Data Analytics Lab</a></strong>, Myongji University</span>
-        <span class="date">Jan. 2026 – present</span>
-      </div>
-      <div class="sub">Undergraduate Researcher · Advisor: Prof. Minsik Oh</div>
-      <p>I built the downstream multi-agent part of CMAgent, which takes evidence sentences from papers
-        and turns them into curated cell type–marker relations.</p>
-      <ul>
-        <li>Extraction, selective verification, and normalization agents run under a controller-guided workflow.</li>
-        <li>Relations that look ambiguous are routed to an extra verification step (risk-based routing).</li>
-        <li>Cell and gene mentions are normalized to Cell Ontology and species-specific NCBI Gene IDs,
-          using local mappings first and context-aware agents for the rest.</li>
-      </ul>
-      <p class="sub">Code: <a href="https://github.com/thingphan/CMAgent-multi-agent">thingphan/CMAgent-multi-agent</a></p>
+    <div class="entry-head">
+      <h3><a href="https://ailab-mju.github.io/">AI and Data Analytics Lab</a>, Myongji University</h3>
+      <span class="date">Jan 2026 – present</span>
     </div>
+    <div class="sub">Undergraduate Researcher · Advisor: Prof. Minsik Oh</div>
+    <p>I built the downstream multi-agent part of <b>CMAgent</b>, which takes evidence sentences from papers
+      and turns them into curated cell type–marker relations.</p>
+    <ul>
+      <li>Extraction, selective verification, and normalization agents run under a controller-guided workflow.</li>
+      <li>Relations that look ambiguous are routed to an extra verification step (risk-based routing).</li>
+      <li>Cell and gene mentions are normalized to Cell Ontology and species-specific NCBI Gene IDs,
+        using local mappings first and context-aware agents for the rest.</li>
+    </ul>
+    <figure class="figure-wide">
+      <div class="plate"><img src="assets/cmagent_overview.jpg" alt="CMAgent overview: literature prioritization, evidence sentence classification, and multi-agent relation extraction, verification and normalization" width="1600" height="714" loading="lazy"></div>
+      <figcaption>CMAgent overview. The right half (relation extraction, risk-gated verification, normalization) is the part I worked on.
+        Code: <a href="https://github.com/thingphan/CMAgent-multi-agent">thingphan/CMAgent-multi-agent</a></figcaption>
+    </figure>
   </section>
 
-  <section>
+  <section id="publications">
     <h2>Publications</h2>
-    <div class="pubs">
+
+    <div class="pub">
+      <a class="thumb" href="https://github.com/thingphan/CMAgent-multi-agent/blob/main/docs/publications/GIW_poster.pdf">
+        <img src="assets/thumb_giw_poster.jpg" alt="GIW 2026 poster" width="500" height="706" loading="lazy"></a>
       <div>
-        <div class="pub">
-          <div class="title">CMAgent: A Multi-Agent System for Automated Cell Type-Marker Curation from Literature</div>
-          <div><span class="me">Myeongkwan Kim</span>, Donghoo Kim, Jiyeong Shin, Minsik Oh</div>
-          <div><span class="venue">BIOINFO/GIW ISCB-Asia 2026</span>, poster, Nov. 2026</div>
-          <div class="refs">
-            <a href="https://github.com/thingphan/CMAgent-multi-agent/blob/main/docs/publications/GIW_2026_long_abstract.pdf">[long abstract]</a>
-            <a href="https://github.com/thingphan/CMAgent-multi-agent/blob/main/docs/publications/GIW_poster.pdf">[poster]</a>
-          </div>
-        </div>
-        <div class="pub">
-          <div class="title">CMAgent: An LLM-Based Curation Agent for Cell Type-Marker Relationships in Single-Cell RNA-seq Annotation</div>
-          <div>Donghoo Kim*, <span class="me">Myeongkwan Kim</span>*, Jiyeong Shin, Minsik Oh &nbsp;<span class="sub">(*equal contribution)</span></div>
-          <div><span class="venue">Korea Computer Congress (KCC) 2026</span>, oral (presented by Donghoo Kim), June 2026</div>
-          <div class="refs">
-            <a href="https://github.com/thingphan/CMAgent-multi-agent/blob/main/docs/publications/KCC_2026_paper.pdf">[paper]</a>
-          </div>
+        <div class="title">CMAgent: A Multi-Agent System for Automated Cell Type-Marker Curation from Literature</div>
+        <div class="authors"><b>Myeongkwan Kim</b>, Donghoo Kim, Jiyeong Shin, Minsik Oh</div>
+        <div><span class="venue">BIOINFO/GIW ISCB-Asia 2026</span> · Nov 2026</div>
+        <div class="chips"><span class="chip">Poster</span><span class="chip">International</span></div>
+        <div class="links">
+          <a href="https://github.com/thingphan/CMAgent-multi-agent/blob/main/docs/publications/GIW_2026_long_abstract.pdf">Long abstract</a>
+          <a href="https://github.com/thingphan/CMAgent-multi-agent/blob/main/docs/publications/GIW_poster.pdf">Poster</a>
+          <a href="https://github.com/thingphan/CMAgent-multi-agent">Code</a>
         </div>
       </div>
-      <figure>
-        <img src="assets/giw2026_poster.jpg" alt="Presenting the CMAgent poster at BIOINFO/GIW ISCB-Asia 2026" width="900" height="1200" loading="lazy">
-        <figcaption>Presenting CMAgent at BIOINFO/GIW ISCB-Asia 2026</figcaption>
-      </figure>
+    </div>
+
+    <div class="pub">
+      <a class="thumb" href="https://github.com/thingphan/CMAgent-multi-agent/blob/main/docs/publications/KCC_2026_paper.pdf">
+        <img src="assets/thumb_kcc_paper.jpg" alt="KCC 2026 paper first page" width="500" height="706" loading="lazy"></a>
+      <div>
+        <div class="title">CMAgent: An LLM-Based Curation Agent for Cell Type-Marker Relationships in Single-Cell RNA-seq Annotation</div>
+        <div class="authors">Donghoo Kim*, <b>Myeongkwan Kim</b>*, Jiyeong Shin, Minsik Oh &nbsp;<span style="color:var(--faint)">*equal contribution</span></div>
+        <div><span class="venue">Korea Computer Congress (KCC) 2026</span> · Jun 2026 · oral, presented by Donghoo Kim</div>
+        <div class="chips"><span class="chip">Oral</span><span class="chip">Co-first author</span></div>
+        <div class="links">
+          <a href="https://github.com/thingphan/CMAgent-multi-agent/blob/main/docs/publications/KCC_2026_paper.pdf">Paper</a>
+          <a href="https://github.com/thingphan/CMAgent-multi-agent">Code</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section>
+  <section id="projects">
     <h2>Projects</h2>
-    <div class="project">
-      <strong><a href="https://github.com/thingphan/seoul-eco-routing">Seoul Eco Routing</a></strong>
-      <p>EV routing on Seoul's road network (63,548 links). Traffic speed is predicted with XGBoost and fed
-        into a physics-based energy model, so fastest, minimum-energy, and time-constrained routes can be
-        compared side by side in a FastAPI dashboard. Won the Encouragement Award (Big Data Analysis) at the
-        5th Creative Software Program Competition, Myongji University.</p>
-    </div>
-    <div class="project">
-      <strong><a href="https://github.com/thingphan/seoul-maeul-bus-carbon">Seoul Community Bus Carbon Analysis</a></strong>
-      <p>Looks at carbon efficiency and accessibility for older riders across 230 community bus routes in Seoul.
-        Demand is estimated with XGBoost quantile regression, and an MILP picks out which vehicles can
-        realistically be replaced. Submitted to a transportation data analysis competition co-hosted by Hankyoreh.</p>
+    <div class="projects">
+      <article class="card">
+        <a class="media" href="https://github.com/thingphan/seoul-eco-routing"><img src="assets/eco_routing_map.jpg" alt="Mean EV energy intensity across Seoul road links" width="1000" height="829" loading="lazy"></a>
+        <div class="body">
+          <h3><a href="https://github.com/thingphan/seoul-eco-routing">Seoul Eco Routing</a></h3>
+          <p>EV routing on Seoul's road network (63,548 links). Traffic speed is predicted with XGBoost and fed
+            into a physics-based energy model, so fastest, minimum-energy, and time-constrained routes can be
+            compared side by side in a FastAPI dashboard.</p>
+          <div class="chips">
+            <span class="chip award">Encouragement Award, 2026</span>
+            <span class="chip">XGBoost</span><span class="chip">GeoPandas</span><span class="chip">FastAPI</span>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="media" href="https://github.com/thingphan/seoul-maeul-bus-carbon"><img src="assets/bus_route_map.jpg" alt="Seoul community bus routes grouped by policy recommendation" width="1000" height="393" loading="lazy"></a>
+        <div class="body">
+          <h3><a href="https://github.com/thingphan/seoul-maeul-bus-carbon">Seoul Community Bus Carbon Analysis</a></h3>
+          <p>Carbon efficiency and accessibility for older riders across 230 community bus routes in Seoul.
+            Demand is estimated with XGBoost quantile regression, and an MILP picks out which vehicles can
+            realistically be replaced. Submitted to a competition co-hosted by Hankyoreh.</p>
+          <div class="chips">
+            <span class="chip">Quantile regression</span><span class="chip">MILP</span><span class="chip">Geospatial</span>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section>
-    <h2>Skills</h2>
-    <table class="skills">
-      <tr><td>Languages</td><td>Python, Java, SQL</td></tr>
-      <tr><td>ML &amp; LLMs</td><td>PyTorch, XGBoost, scikit-learn, OpenAI API</td></tr>
-      <tr><td>Data</td><td>pandas, NumPy, Matplotlib, GeoPandas</td></tr>
-      <tr><td>Backend</td><td>FastAPI, SQLAlchemy</td></tr>
-      <tr><td>Tools</td><td>Git, Docker</td></tr>
-    </table>
-  </section>
+  <section id="about">
+    <div class="two-col">
+      <div>
+        <h2>Education</h2>
+        <div class="row">
+          <span class="what"><b>Myongji University</b>, Seoul</span>
+          <span class="date">Expected Feb 2028</span>
+        </div>
+        <div class="sub">B.S. in Data Science, Division of Convergence Software</div>
 
-  <footer>Last updated Nov. 2026</footer>
+        <h2 style="margin-top:40px">Honors</h2>
+        <div class="row">
+          <span class="what">Encouragement Award, Big Data Analysis Division<br><span class="sub">5th Creative Software Program Competition, Myongji University</span></span>
+          <span class="date">2026</span>
+        </div>
+        <div class="row">
+          <span class="what">Academic Merit Scholarship<br><span class="sub">Myongji University, three times</span></span>
+          <span class="date">2022–2026</span>
+        </div>
+      </div>
+      <div>
+        <h2>Skills</h2>
+        <table class="skills">
+          <tr><td>Languages</td><td>Python, Java, SQL</td></tr>
+          <tr><td>ML &amp; LLMs</td><td>PyTorch, XGBoost, scikit-learn, OpenAI API</td></tr>
+          <tr><td>Data</td><td>pandas, NumPy, Matplotlib, GeoPandas</td></tr>
+          <tr><td>Backend</td><td>FastAPI, SQLAlchemy</td></tr>
+          <tr><td>Tools</td><td>Git, Docker</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <span>© 2026 Myeongkwan Kim</span>
+  <span>Last updated Nov 2026</span>
+</footer>
+
 </body>
 </html>
