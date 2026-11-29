@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Myeongkwan Kim</title>
+  <meta name="description" content="Myeongkwan Kim — undergraduate researcher in Data Science at Myongji University, working on LLM-based multi-agent systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2328;
+      --muted: #5c6670;
+      --accent: #1f3a68;
+      --link: #2b5a9c;
+      --rule: #e3e6ea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #15181c;
+        --text: #e4e6e9;
+        --muted: #9aa3ad;
+        --accent: #9db8e3;
+        --link: #8fb3ea;
+        --rule: #2b3036;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 64px 20px 80px; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header h1 { font-size: 2.1rem; font-weight: 600; margin: 0 0 4px; letter-spacing: 0.01em; }
+    header .role { color: var(--muted); margin: 0 0 20px; }
+    header p { margin: 0 0 14px; }
+    .links { margin-top: 18px; }
+    .links a + a::before { content: "·"; color: var(--muted); margin: 0 10px; display: inline-block; }
+
+    section { margin-top: 52px; }
+    h2 {
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin: 0 0 18px; padding-bottom: 6px; border-bottom: 1px solid var(--rule);
+    }
+
+    .entry { margin-bottom: 22px; }
+    .entry-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .entry-head strong { font-weight: 600; }
+    .date { color: var(--muted); white-space: nowrap; }
+    .sub { color: var(--muted); }
+    ul { margin: 8px 0 0; padding-left: 1.2em; }
+    li { margin-bottom: 4px; }
+
+    .pubs { display: grid; grid-template-columns: 1fr 220px; gap: 28px; align-items: start; }
+    .pub { margin-bottom: 20px; }
+    .pub .title { font-weight: 600; }
+    .pub .venue { font-style: italic; }
+    .pub .me { font-weight: 600; }
+    .pub .refs a { margin-right: 10px; }
+    figure { margin: 4px 0 0; }
+    figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
+    figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+    .project { margin-bottom: 20px; }
+    .project p { margin: 2px 0 0; }
+
+    table.skills { border-collapse: collapse; }
+    table.skills td { padding: 4px 0; vertical-align: top; }
+    table.skills td:first-child { color: var(--muted); padding-right: 24px; white-space: nowrap; }
+
+    footer { margin-top: 64px; font-size: 0.85rem; color: var(--muted); }
+
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      main { padding: 40px 16px 60px; }
+      .pubs { grid-template-columns: 1fr; }
+      figure { max-width: 280px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Myeongkwan Kim</h1>
+    <p class="role">Undergraduate Researcher · Data Science, Myongji University</p>
+    <p>I'm an undergraduate in Data Science at Myongji University, working in the
+      <a href="https://ailab-mju.github.io/">AI and Data Analytics Lab</a> with Prof. Minsik Oh.</p>
+    <p>My current work is on LLM-based multi-agent systems for extracting cell type–marker relationships
+      from biomedical literature. More broadly I'm interested in agents, reliable knowledge extraction,
+      decision-making and optimization, and eventually physical AI and robotics.</p>
+    <div class="links">
+      <a href="mailto:kmg9883@mju.ac.kr">Email</a><a href="assets/Myeongkwan_Kim_CV.pdf">CV</a><a href="https://github.com/thingphan">GitHub</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Research</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <span><strong><a href="https://ailab-mju.github.io/">AI and Data Analytics Lab</a></strong>, Myongji University</span>
+        <span class="date">Jan. 2026 – present</span>
+      </div>
+      <div class="sub">Undergraduate Researcher · Advisor: Prof. Minsik Oh</div>
+      <p>I built the downstream multi-agent part of CMAgent, which takes evidence sentences from papers
+        and turns them into curated cell type–marker relations.</p>
+      <ul>
+        <li>Extraction, selective verification, and normalization agents run under a controller-guided workflow.</li>
+        <li>Relations that look ambiguous are routed to an extra verification step (risk-based routing).</li>
+        <li>Cell and gene mentions are normalized to Cell Ontology and species-specific NCBI Gene IDs,
+          using local mappings first and context-aware agents for the rest.</li>
+      </ul>
+      <p class="sub">Code: <a href="https://github.com/thingphan/CMAgent-multi-agent">thingphan/CMAgent-multi-agent</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Publications</h2>
+    <div class="pubs">
+      <div>
+        <div class="pub">
+          <div class="title">CMAgent: A Multi-Agent System for Automated Cell Type-Marker Curation from Literature</div>
+          <div><span class="me">Myeongkwan Kim</span>, Donghoo Kim, Jiyeong Shin, Minsik Oh</div>
+          <div><span class="venue">BIOINFO/GIW ISCB-Asia 2026</span>, poster, Nov. 2026</div>
+          <div class="refs">
+            <a href="https://github.com/thingphan/CMAgent-multi-agent/blob/main/docs/publications/GIW_2026_long_abstract.pdf">[long abstract]</a>
+            <a href="https://github.com/thingphan/CMAgent-multi-agent/blob/main/docs/publications/GIW_poster.pdf">[poster]</a>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="title">CMAgent: An LLM-Based Curation Agent for Cell Type-Marker Relationships in Single-Cell RNA-seq Annotation</div>
+          <div>Donghoo Kim*, <span class="me">Myeongkwan Kim</span>*, Jiyeong Shin, Minsik Oh &nbsp;<span class="sub">(*equal contribution)</span></div>
+          <div><span class="venue">Korea Computer Congress (KCC) 2026</span>, oral (presented by Donghoo Kim), June 2026</div>
+          <div class="refs">
+            <a href="https://github.com/thingphan/CMAgent-multi-agent/blob/main/docs/publications/KCC_2026_paper.pdf">[paper]</a>
+          </div>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/giw2026_poster.jpg" alt="Presenting the CMAgent poster at BIOINFO/GIW ISCB-Asia 2026" width="900" height="1200" loading="lazy">
+        <figcaption>Presenting CMAgent at BIOINFO/GIW ISCB-Asia 2026</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="project">
+      <strong><a href="https://github.com/thingphan/seoul-eco-routing">Seoul Eco Routing</a></strong>
+      <p>EV routing on Seoul's road network (63,548 links). Traffic speed is predicted with XGBoost and fed
+        into a physics-based energy model, so fastest, minimum-energy, and time-constrained routes can be
+        compared side by side in a FastAPI dashboard. Won the Encouragement Award (Big Data Analysis) at the
+        5th Creative Software Program Competition, Myongji University.</p>
+    </div>
+    <div class="project">
+      <strong><a href="https://github.com/thingphan/seoul-maeul-bus-carbon">Seoul Community Bus Carbon Analysis</a></strong>
+      <p>Looks at carbon efficiency and accessibility for older riders across 230 community bus routes in Seoul.
+        Demand is estimated with XGBoost quantile regression, and an MILP picks out which vehicles can
+        realistically be replaced. Submitted to a transportation data analysis competition co-hosted by Hankyoreh.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <table class="skills">
+      <tr><td>Languages</td><td>Python, Java, SQL</td></tr>
+      <tr><td>ML &amp; LLMs</td><td>PyTorch, XGBoost, scikit-learn, OpenAI API</td></tr>
+      <tr><td>Data</td><td>pandas, NumPy, Matplotlib, GeoPandas</td></tr>
+      <tr><td>Backend</td><td>FastAPI, SQLAlchemy</td></tr>
+      <tr><td>Tools</td><td>Git, Docker</td></tr>
+    </table>
+  </section>
+
+  <footer>Last updated Nov. 2026</footer>
+</main>
+</body>
+</html>
