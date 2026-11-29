@@ -130,21 +130,18 @@
     .pub .links { font-family: var(--sans); font-size: 14px; margin-top: 8px; display: flex; gap: 16px; flex-wrap: wrap; }
 
     /* projects */
-    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 960px) { .projects { grid-template-columns: 1fr; } }
     .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
-    .card .media { background: var(--plate); aspect-ratio: 16 / 10; display: block; padding: 14px; border-bottom: 1px solid var(--rule); }
+    .card .media { background: var(--plate); aspect-ratio: 16 / 10; overflow: hidden; display: block; padding: 14px; border-bottom: 1px solid var(--rule); }
     .card .media img { width: 100%; height: 100%; object-fit: contain; }
-    .card .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
     .card h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 6px; }
-    .card p { margin: 0; font-size: 16.5px; color: var(--muted); }
+    .card p { margin: 0; font-size: 16px; color: var(--muted); }
     .card .chips { margin-top: auto; padding-top: 16px; }
-    .card.featured { margin-top: 24px; }
-    .card.featured .media { aspect-ratio: 1600 / 1025; padding: 0; }
-    .card.featured .media img { object-fit: cover; }
-    .card.featured .body { padding: 24px 28px 26px; }
-    .card.featured .body p + p { margin-top: 10px; }
+    .card .media.shot { padding: 0; }
+    .card .media.shot img { object-fit: cover; object-position: 30% center; }
     @media (max-width: 760px) {
-      .card.featured .body { padding: 20px 22px 22px; }
     }
 
     /* misc */
@@ -311,22 +308,19 @@
           </div>
         </div>
       </article>
-    </div>
-    <article class="card featured">
-      <a class="media" href="https://github.com/thingphan/apartment-parking-web"><img src="assets/parking_home.jpg" alt="Chagok-chagok home screen: a 3D parking lot showing which car is blocking mine" width="1600" height="1025" loading="lazy"></a>
-      <div class="body">
-        <h3><a href="https://github.com/thingphan/apartment-parking-web">Chagok-chagok: Apartment Parking Web Service</a></h3>
-        <p>A web service for handling double parking in apartment complexes. A resident who double-parks enters the
-          plates they blocked and when they'll move, and the blocked owners are notified right away. Owners who need to
-          leave earlier can request a time, and the two settle it on the web without having to call each other.
-          It also guides visitors to open parking zones and estimates free spaces from entry/exit logs.</p>
-        <p>State changes and the notifications they trigger are saved in one transaction, notifications arrive in real time over SSE,
-          and the home screen draws the blocking relations as a Three.js parking lot.</p>
-        <div class="chips">
-          <span class="chip">Solo project</span><span class="chip">TypeScript</span><span class="chip">Express</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">SSE</span><span class="chip">Three.js</span>
+      <article class="card">
+        <a class="media shot" href="https://github.com/thingphan/apartment-parking-web"><img src="assets/parking_home.jpg" alt="Chagok-chagok home screen: a 3D parking lot showing which car is blocking mine" width="1600" height="1025" loading="lazy"></a>
+        <div class="body">
+          <h3><a href="https://github.com/thingphan/apartment-parking-web">Chagok-chagok</a></h3>
+          <p>A web service for double parking in apartment complexes. A resident who double-parks enters the plates
+            they blocked and when they'll move, the blocked owners are notified, and the two can agree on an earlier
+            time on the web instead of calling each other. Real-time notifications over SSE and a Three.js view of the parking lot.</p>
+          <div class="chips">
+            <span class="chip">Solo project</span><span class="chip">TypeScript</span><span class="chip">Express</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
   </section>
 
   <section id="about">
