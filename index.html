@@ -141,10 +141,8 @@
     .card .chips { margin-top: auto; padding-top: 16px; }
     .card .media.shot { padding: 0; }
     .card .media.shot img { object-fit: cover; object-position: 30% center; }
-    @media (max-width: 760px) {
-    }
-
     /* misc */
+    .h2-gap { margin-top: 40px; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
     .row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 8px; }
     .row .what b { font-weight: 600; }
@@ -156,18 +154,51 @@
     footer { max-width: 960px; margin: 0 auto; padding: 28px 24px 48px; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 13px; color: var(--faint); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
     @media (max-width: 760px) {
-      body { font-size: 17px; }
-      .nav-links { display: none; }
-      main { padding: 0 16px 72px; }
-      .nav-inner, footer { padding-left: 16px; padding-right: 16px; }
-      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 44px; }
-      .hero h1 { font-size: 2.1rem; }
-      .hero figure { max-width: 320px; }
-      .news li { grid-template-columns: 80px 1fr; gap: 12px; }
-      .pub { grid-template-columns: 80px 1fr; gap: 16px; }
-      .projects, .two-col { grid-template-columns: 1fr; }
-      .two-col { gap: 0; }
-      .row { flex-direction: column; gap: 0; margin-bottom: 14px; }
+      body { font-size: 16px; line-height: 1.6; }
+      .nav-inner { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 16px 8px; }
+      .nav-links { gap: 18px; overflow-x: auto; scrollbar-width: none; font-size: 13.5px; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      main { padding: 0 16px 56px; }
+      footer { padding-left: 16px; padding-right: 16px; }
+      section { padding-top: 36px; scroll-margin-top: 80px; }
+      h2 { margin-bottom: 14px; }
+
+      .hero { grid-template-columns: 1fr; gap: 20px; padding: 28px 0 8px; }
+      .hero figure { order: -1; }
+      .hero figure img { aspect-ratio: 16 / 9; object-position: center 35%; border-radius: 10px; }
+      .hero figcaption { display: none; }
+      .hero h1 { font-size: 1.9rem; }
+      .hero .role { margin-bottom: 14px; font-size: 14px; }
+      .buttons { margin-top: 16px; gap: 8px; font-size: 13px; }
+      .btn { padding: 6px 12px; }
+
+      .news li { grid-template-columns: 64px 1fr; gap: 10px; padding: 4px 0; font-size: 15px; }
+      .news time { font-size: 12.5px; }
+
+      .figure-wide { margin-top: 16px; }
+      .plate { padding: 8px; }
+
+      .pub { grid-template-columns: 56px 1fr; gap: 14px; padding: 14px 0; }
+      .pub .title { font-size: 1rem; }
+      .pub .chips { display: none; }
+      .pub .links { margin-top: 4px; }
+
+      .projects { gap: 12px; }
+      .card { display: grid; grid-template-columns: 92px 1fr; }
+      .card .media { aspect-ratio: auto; height: 100%; min-height: 92px; padding: 6px; border-bottom: 0; border-right: 1px solid var(--rule); }
+      .card .media, .card .media.shot { padding: 0; }
+      .card .media img { object-fit: cover; }
+      .card .media img[src*="bus_route"] { object-position: 20% center; }
+      .card .body { padding: 12px 14px; }
+      .card h3 { font-size: 1rem; margin-bottom: 4px; }
+      .card p { font-size: 14.5px; line-height: 1.5; }
+      .card .chips { padding-top: 8px; }
+      .card .chip:not(.award) { display: none; }
+
+      .two-col { grid-template-columns: 1fr; gap: 0; }
+      .two-col > div + div h2, .h2-gap { margin-top: 32px; }
+      .row { flex-direction: column; gap: 0; margin-bottom: 10px; }
+      .skills td { padding: 5px 0; }
     }
   </style>
 </head>
@@ -327,7 +358,7 @@
         </div>
         <div class="sub">B.S. in Data Science, Division of Convergence Software</div>
 
-        <h2 style="margin-top:40px">Honors</h2>
+        <h2 class="h2-gap">Honors</h2>
         <div class="row">
           <span class="what">Encouragement Award, Big Data Analysis Division<br><span class="sub">5th Creative Software Program Competition, Myongji University</span></span>
           <span class="date">2026</span>
